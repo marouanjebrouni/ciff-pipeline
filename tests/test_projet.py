@@ -1,4 +1,4 @@
-"""Tests automatiques. Un test = une phrase vraie que l'ordinateur vérifie à ta place.
+"""Tests automatiques. Un test = une phrase vraie que l'ordinateur vérifie.
 
     python -m pytest -q
 """
@@ -108,3 +108,31 @@ def test_parts_entre_0_et_100(base):
 def test_indicateur_proche_de_la_verite():
     impact = pd.read_excel(config.RESULTATS / "analyses.xlsx", sheet_name="impact_controle")
     assert (impact["avec_controle"] - impact["verite"]).abs().max() < 0.1
+
+
+# ------------------------------------------------------- 4. les analyses
+def analyse(nom):
+    return pd.read_excel(config.RESULTATS / "analyses.xlsx", sheet_name=nom)
+
+
+@pytest.mark.skipif(not config.VERITE.exists(), reason="corrigé de la simulation absent")
+def test_toutes_les_erreurs_cachees_sont_retrouvees():
+    assert (analyse("rappel_controle")["rappel_pct"] == 100).all()
+
+
+@pytest.mark.skipif(not config.VERITE.exists(), reason="corrigé de la simulation absent")
+def test_les_regles_sures_ont_toujours_raison():
+    precision = analyse("precision_controle").set_index("regle")["precision_pct"]
+    assert (precision.drop(["R10", "R14"]) == 100).all()      # R10 et R14 sont des signaux
+
+
+def test_les_deux_causes_expliquent_toute_la_hausse(base):
+    national = pd.read_sql("SELECT annee, a1a_nombre FROM v_a1_national", base, index_col="annee")
+    hausse = national.loc[2025, "a1a_nombre"] - national.loc[2019, "a1a_nombre"]
+    causes = analyse("pourquoi_ca_monte")[["progression", "structure"]].sum().sum()
+    assert causes == pytest.approx(hausse, abs=0.01)
+
+
+def test_chaque_province_a_un_groupe():
+    groupes = analyse("groupes_provinces")
+    assert len(groupes) == 75 and groupes["groupe"].notna().all()

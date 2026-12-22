@@ -1,6 +1,7 @@
 -- =====================================================================
--- 10 requêtes pour apprendre le SQL sur la base du projet.
+-- 18 requêtes d'analyse sur la base du projet.
 -- À lancer une par une dans DB Browser (onglet « Exécuter le SQL »).
+-- Q1 à Q10 : les bases. Q11 à Q18 : les questions d'un analyste (fonctions de fenêtre).
 -- =====================================================================
 
 -- Q1. Voir les 5 premières lignes d'une table
@@ -63,3 +64,71 @@ FROM fin
 JOIN debut ON debut.region = fin.region
 ORDER BY hausse_en_points DESC
 LIMIT 3;
+
+-- Q11. Classer dans chaque région (PARTITION BY) : rang national et rang régional
+SELECT province, region, ROUND(CAST(a1a_nombre AS NUMERIC), 1) AS a1a,
+       RANK() OVER (ORDER BY a1a_nombre DESC) AS rang_national,
+       RANK() OVER (PARTITION BY region ORDER BY a1a_nombre DESC) AS rang_regional
+FROM v_a1_province
+WHERE annee = 2025
+ORDER BY rang_national;
+
+-- Q12. Les 3 meilleures provinces de chaque région (WITH + ROW_NUMBER)
+WITH classement AS (
+    SELECT region, province, a1a_nombre,
+           ROW_NUMBER() OVER (PARTITION BY region ORDER BY a1a_nombre DESC) AS rang
+    FROM v_a1_province WHERE annee = 2025)
+SELECT region, rang, province, ROUND(CAST(a1a_nombre AS NUMERIC), 1) AS a1a
+FROM classement
+WHERE rang <= 3
+ORDER BY region, rang;
+
+-- Q13. Couper en 4 groupes égaux (NTILE) : le quart des provinces à aider en priorité
+WITH quarts AS (
+    SELECT province, region, a1a_nombre, NTILE(4) OVER (ORDER BY a1a_nombre) AS quart
+    FROM v_a1_province WHERE annee = 2025)
+SELECT province, region, ROUND(CAST(a1a_nombre AS NUMERIC), 1) AS a1a
+FROM quarts
+WHERE quart = 1
+ORDER BY a1a_nombre;
+
+-- Q14. Le poids de chaque région dans le total (SUM OVER)
+SELECT region, nb_total,
+       ROUND(CAST(100.0 * nb_total / SUM(nb_total) OVER () AS NUMERIC), 1) AS poids_pct
+FROM v_a1_region
+WHERE annee = 2025
+ORDER BY nb_total DESC;
+
+-- Q15. Lisser une courbe : la moyenne mobile sur 3 ans
+SELECT annee, a1a_nombre,
+       AVG(a1a_nombre) OVER (ORDER BY annee ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)
+         AS moyenne_3_ans
+FROM v_a1_national
+ORDER BY annee;
+
+-- Q16. Un tableau croisé : la part des femmes par vocation, en ville et à la campagne
+SELECT vocation,
+  ROUND(CAST(100.0 * SUM(CASE WHEN milieu = 'Urbain' AND sexe = 'Femme' THEN nb_proprietes END)
+        / SUM(CASE WHEN milieu = 'Urbain' THEN nb_proprietes END) AS NUMERIC), 1) AS urbain,
+  ROUND(CAST(100.0 * SUM(CASE WHEN milieu = 'Rural' AND sexe = 'Femme' THEN nb_proprietes END)
+        / SUM(CASE WHEN milieu = 'Rural' THEN nb_proprietes END) AS NUMERIC), 1) AS rural
+FROM v_propriete
+WHERE annee = 2025 AND nb_ok = 1
+GROUP BY vocation
+ORDER BY vocation;
+
+-- Q17. L'indice de parité sur les terres collectives : combien de femmes pour un homme ?
+SELECT annee,
+       ROUND(CAST(1.0 * SUM(CASE WHEN sexe = 'Femme' THEN nb_proprietes END)
+             / SUM(CASE WHEN sexe = 'Homme' THEN nb_proprietes END) AS NUMERIC), 3)
+         AS femmes_pour_un_homme
+FROM v_propriete
+WHERE statut = 'Terres des Collectivités Ethniques (TCE)' AND nb_ok = 1
+GROUP BY annee
+ORDER BY annee;
+
+-- Q18. Contrôle : y a-t-il des lignes sans province ? (il faut obtenir 0)
+SELECT COUNT(*) AS lignes_orphelines
+FROM fact_propriete f
+LEFT JOIN dim_province p ON p.province_id = f.province_id
+WHERE p.province_id IS NULL;

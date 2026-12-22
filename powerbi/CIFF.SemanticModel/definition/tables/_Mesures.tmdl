@@ -141,6 +141,51 @@ table _Mesures
 		displayFolder: 7. la qualité des fichiers
 		lineageTag: 96a7ecfc-c0e4-55fc-8cac-6bf35ee01c87
 
+	measure 'Taille agricole' = DIVIDE ( CALCULATE ( SUM ( fact_propriete[superficie_ha] ), fact_propriete[sup_ok] = 1, fact_propriete[nb_ok] = 1, dim_vocation[vocation] IN { "Agricole en Bour", "Agricole en irrigué" } ), CALCULATE ( SUM ( fact_propriete[nb_proprietes] ), fact_propriete[sup_ok] = 1, fact_propriete[nb_ok] = 1, dim_vocation[vocation] IN { "Agricole en Bour", "Agricole en irrigué" } ) )
+		formatString: 0.00
+		displayFolder: 8. les analyses
+		lineageTag: b1eb7c41-bfce-5a50-86b9-23eabf6953c0
+
+	measure 'Taille femmes' = CALCULATE ( [Taille agricole], dim_sexe[sexe] = "Femme" )
+		formatString: 0.00
+		displayFolder: 8. les analyses
+		lineageTag: 934cf3bc-05ff-5d29-8f31-bc26e46f4721
+
+	measure 'Taille hommes' = CALCULATE ( [Taille agricole], dim_sexe[sexe] = "Homme" )
+		formatString: 0.00
+		displayFolder: 8. les analyses
+		lineageTag: 83e0b321-1cd0-5444-83fa-b2ecb6318027
+
+	measure Propriétaires = CALCULATE ( SUM ( fact_age[nb_proprietes] ), fact_age[nb_ok] = 1 )
+		formatString: #,0
+		displayFolder: 8. les analyses
+		lineageTag: 3936f230-e9b9-569d-aa7d-d462a51bc915
+
+	measure 'Âge femmes' = DIVIDE ( CALCULATE ( [Propriétaires], dim_sexe[sexe] = "Femme" ), CALCULATE ( [Propriétaires], dim_sexe[sexe] = "Femme", REMOVEFILTERS ( dim_tranche ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 8. les analyses
+		lineageTag: de39b957-88bb-5e17-96a2-65739764980a
+
+	measure 'Âge hommes' = DIVIDE ( CALCULATE ( [Propriétaires], dim_sexe[sexe] = "Homme" ), CALCULATE ( [Propriétaires], dim_sexe[sexe] = "Homme", REMOVEFILTERS ( dim_tranche ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 8. les analyses
+		lineageTag: 1f118d9d-6e37-56d3-88e1-c9de48e75daf
+
+	measure 'Résolution hommes' = DIVIDE ( CALCULATE ( SUM ( fact_revendication[nb_resolus] ), fact_revendication[nb_ok] = 1, dim_sexe[sexe] = "Homme" ), CALCULATE ( [Cas], dim_sexe[sexe] = "Homme" ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 8. les analyses
+		lineageTag: 7c36b4b5-7ada-5c28-bc00-94f8e87d57b2
+
+	measure 'Rang province' = IF ( HASONEVALUE ( dim_province[province] ), RANKX ( ALL ( dim_province[province] ), [A1.a Nombre] ) )
+		formatString: #,0
+		displayFolder: 8. les analyses
+		lineageTag: dbadc70b-3833-5c68-a060-edca51130f20
+
+	measure 'Tendance par an' = MAXX ( LINESTX ( ADDCOLUMNS ( ALL ( dim_annee[annee] ), "@part", [A1.a Nombre] * 100 ), [@part], dim_annee[annee] ), [Slope1] )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 8. les analyses
+		lineageTag: 051f6a09-ee5e-597b-bb7f-ce9ba3b0575d
+
 	column Vide
 		dataType: string
 		isHidden

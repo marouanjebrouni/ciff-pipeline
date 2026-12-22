@@ -1,0 +1,62 @@
+table ana_projection
+	lineageTag: 438d1744-db8d-50e5-ac42-18c1626104c9
+
+	column region
+		dataType: string
+		lineageTag: b64173db-ffe4-520a-a025-3418b84e3687
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: 1da40baf-86fb-5aae-a2a3-c6d6f276d5bc
+		summarizeBy: none
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = User
+
+	column observe
+		dataType: double
+		lineageTag: ce885384-5095-5b49-a80c-3e322e557a2d
+		summarizeBy: none
+		sourceColumn: observe
+
+		annotation SummarizationSetBy = User
+
+	column prevision
+		dataType: double
+		lineageTag: d9734c8e-a6b4-55b0-9ec2-040203c65ad1
+		summarizeBy: none
+		sourceColumn: prevision
+
+		annotation SummarizationSetBy = User
+
+	column bas
+		dataType: double
+		lineageTag: fef1f8e6-da5b-5a29-b4f4-c2c87cd88eeb
+		summarizeBy: none
+		sourceColumn: bas
+
+		annotation SummarizationSetBy = User
+
+	column haut
+		dataType: double
+		lineageTag: 51bf4d9c-e8b6-5ad4-b354-9bc00a916896
+		summarizeBy: none
+		sourceColumn: haut
+
+		annotation SummarizationSetBy = User
+
+	partition ana_projection = m
+		mode: import
+		source =
+				let
+				    Classeur = Excel.Workbook(File.Contents(Dossier & "analyses_ciff.xlsx"), null, true),
+				    Donnees = Classeur{[Item="ana_projection",Kind="Table"]}[Data],
+				    Types = Table.TransformColumnTypes(Donnees, {{"region", type text}, {"annee", Int64.Type}, {"observe", type number}, {"prevision", type number}, {"bas", type number}, {"haut", type number}}, "en-US")
+				in
+				    Types
+

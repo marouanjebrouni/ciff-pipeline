@@ -1,4 +1,4 @@
-"""SIMULATION — fabrique les fichiers des parties prenantes (à lire, pas à écrire toi-même).
+"""SIMULATION — fabrique les fichiers des parties prenantes.
 
 Le programme fait deux choses :
   1. il invente des données « vraies », cohérentes avec les règles du CIFF ;

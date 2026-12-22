@@ -103,7 +103,7 @@ def construire_faits(type_fichier, dims):
 
 def main():
     moteur = create_engine(c.URL_BASE)
-    print(f"  base : {moteur.url.render_as_string(hide_password=True)}")
+    print(f"  base : {moteur.dialect.name}")     # sqlite sur le PC, postgresql ailleurs
     with moteur.begin() as base:            # begin : tout réussit, ou rien n'est enregistré
         vider(base)
         executer_script(base, "1_tables.sql")

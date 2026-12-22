@@ -37,7 +37,7 @@ def ecrire_classeur(chemin, tableaux):
 
 def main():
     moteur = create_engine(URL_BASE)
-    indicateurs = {nom: pd.read_sql(requete, moteur).round(2)
+    indicateurs = {nom: pd.read_sql(requete, moteur).round(3)
                    for nom, requete in FEUILLES.items()}
     ecrire_classeur(RESULTATS / "indicateurs.xlsx", indicateurs)
     print(indicateurs["Synthese"].set_index("annee").T.to_string())

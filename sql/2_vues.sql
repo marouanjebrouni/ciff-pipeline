@@ -80,27 +80,37 @@ GROUP BY annee, region, province;
 CREATE VIEW v_a1_critere AS
 SELECT annee, 'Vocation' AS critere, vocation AS modalite,
   100.0 * SUM(CASE WHEN sexe = 'Femme' THEN nb_ok * nb_proprietes END)
-        / SUM(nb_ok * nb_proprietes) AS a1a_nombre
+        / SUM(nb_ok * nb_proprietes) AS a1a_nombre,
+  100.0 * SUM(CASE WHEN sexe = 'Femme' THEN sup_ok * superficie_ha END)
+        / SUM(sup_ok * superficie_ha) AS a1b_superficie
 FROM v_propriete GROUP BY annee, vocation
 UNION ALL
 SELECT annee, 'Statut foncier', statut,
   100.0 * SUM(CASE WHEN sexe = 'Femme' THEN nb_ok * nb_proprietes END)
-        / SUM(nb_ok * nb_proprietes)
+        / SUM(nb_ok * nb_proprietes),
+  100.0 * SUM(CASE WHEN sexe = 'Femme' THEN sup_ok * superficie_ha END)
+        / SUM(sup_ok * superficie_ha)
 FROM v_propriete GROUP BY annee, statut
 UNION ALL
 SELECT annee, 'Milieu', milieu,
   100.0 * SUM(CASE WHEN sexe = 'Femme' THEN nb_ok * nb_proprietes END)
-        / SUM(nb_ok * nb_proprietes)
+        / SUM(nb_ok * nb_proprietes),
+  100.0 * SUM(CASE WHEN sexe = 'Femme' THEN sup_ok * superficie_ha END)
+        / SUM(sup_ok * superficie_ha)
 FROM v_propriete GROUP BY annee, milieu
 UNION ALL
 SELECT annee, 'Régime juridique', regime,
   100.0 * SUM(CASE WHEN sexe = 'Femme' THEN nb_ok * nb_proprietes END)
-        / SUM(nb_ok * nb_proprietes)
+        / SUM(nb_ok * nb_proprietes),
+  100.0 * SUM(CASE WHEN sexe = 'Femme' THEN sup_ok * superficie_ha END)
+        / SUM(sup_ok * superficie_ha)
 FROM v_propriete GROUP BY annee, regime;
 
 -- A1 par tranche d'âge
 CREATE VIEW v_a1_age AS
 SELECT a.annee, t.tranche_id, t.tranche,
+  SUM(CASE WHEN s.sexe = 'Femme' THEN f.nb_ok * f.nb_proprietes END) AS nb_femmes,
+  SUM(CASE WHEN s.sexe = 'Homme' THEN f.nb_ok * f.nb_proprietes END) AS nb_hommes,
   100.0 * SUM(CASE WHEN s.sexe = 'Femme' THEN f.nb_ok * f.nb_proprietes END)
         / SUM(f.nb_ok * f.nb_proprietes) AS a1a_nombre
 FROM fact_age f
@@ -136,7 +146,9 @@ SELECT annee, region, abr,
   100.0 * SUM(CASE WHEN sexe = 'Femme' THEN sup_ok * superficie_ha END)
         / SUM(sup_ok * superficie_ha) AS a4b_superficie,
   100.0 * SUM(CASE WHEN sexe = 'Femme' THEN nb_ok * nb_resolus END)
-        / SUM(CASE WHEN sexe = 'Femme' THEN nb_ok * nb_cas END) AS a4c_resolution
+        / SUM(CASE WHEN sexe = 'Femme' THEN nb_ok * nb_cas END) AS a4c_resolution,
+  100.0 * SUM(CASE WHEN sexe = 'Homme' THEN nb_ok * nb_resolus END)
+        / SUM(CASE WHEN sexe = 'Homme' THEN nb_ok * nb_cas END) AS resolution_hommes
 FROM v_revendication
 GROUP BY annee, region, abr;
 

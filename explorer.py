@@ -1,4 +1,4 @@
-"""Tâche 3 — Explorer un fichier reçu avant de toucher à quoi que ce soit."""
+"""Explorer un fichier reçu avant d'écrire la moindre règle de contrôle."""
 import pandas as pd
 
 fichier = "data/1_raw/ANCFCC/ANCFCC_A1_propriete_2025.xlsx"

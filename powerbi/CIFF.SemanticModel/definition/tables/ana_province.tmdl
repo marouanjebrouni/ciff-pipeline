@@ -1,0 +1,102 @@
+table ana_province
+	lineageTag: 18b665ab-6f54-5cd0-a852-b34b12ef106b
+
+	column province
+		dataType: string
+		lineageTag: 478231b5-1d59-54f7-ac39-9473e4dd8141
+		summarizeBy: none
+		sourceColumn: province
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		lineageTag: e6c8dfb9-09ab-590d-95bc-6c1cecc28ee0
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column en_nombre
+		dataType: double
+		lineageTag: f501a37e-f6db-5d5e-9093-47f4c7932ab7
+		summarizeBy: none
+		sourceColumn: en_nombre
+
+		annotation SummarizationSetBy = User
+
+	column en_superficie
+		dataType: double
+		lineageTag: 48a9b624-2523-5bc9-9294-96e53bf1e893
+		summarizeBy: none
+		sourceColumn: en_superficie
+
+		annotation SummarizationSetBy = User
+
+	column en_valeur
+		dataType: double
+		lineageTag: 1449d4ce-cd4b-5a3a-9b92-a302b526839e
+		summarizeBy: none
+		sourceColumn: en_valeur
+
+		annotation SummarizationSetBy = User
+
+	column rural
+		dataType: double
+		lineageTag: a1d300cf-448d-5211-b92e-7499942b9c7b
+		summarizeBy: none
+		sourceColumn: rural
+
+		annotation SummarizationSetBy = User
+
+	column agricole
+		dataType: double
+		lineageTag: 0c4c6f5c-1837-5027-a6f2-79cde55daac5
+		summarizeBy: none
+		sourceColumn: agricole
+
+		annotation SummarizationSetBy = User
+
+	column taille_f_h
+		dataType: double
+		lineageTag: e73e6b20-ce80-5e22-a122-f07650f2e9ca
+		summarizeBy: none
+		sourceColumn: taille_f_h
+
+		annotation SummarizationSetBy = User
+
+	column axe1
+		dataType: double
+		lineageTag: cdb42c38-17a8-52db-9b66-cd88c8ccf640
+		summarizeBy: none
+		sourceColumn: axe1
+
+		annotation SummarizationSetBy = User
+
+	column axe2
+		dataType: double
+		lineageTag: f453695d-50d4-5d80-bec2-84578f4b0454
+		summarizeBy: none
+		sourceColumn: axe2
+
+		annotation SummarizationSetBy = User
+
+	column groupe
+		dataType: int64
+		formatString: 0
+		lineageTag: bebeb324-191d-56c5-9dba-a604f3322412
+		summarizeBy: none
+		sourceColumn: groupe
+
+		annotation SummarizationSetBy = User
+
+	partition ana_province = m
+		mode: import
+		source =
+				let
+				    Classeur = Excel.Workbook(File.Contents(Dossier & "analyses_ciff.xlsx"), null, true),
+				    Donnees = Classeur{[Item="ana_province",Kind="Table"]}[Data],
+				    Types = Table.TransformColumnTypes(Donnees, {{"province", type text}, {"region", type text}, {"en_nombre", type number}, {"en_superficie", type number}, {"en_valeur", type number}, {"rural", type number}, {"agricole", type number}, {"taille_f_h", type number}, {"axe1", type number}, {"axe2", type number}, {"groupe", Int64.Type}}, "en-US")
+				in
+				    Types
+

@@ -267,6 +267,45 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2608.5097732123681,
+            "y": 708.198685289781
+          },
+          "nodeIndex": "ana_contribution",
+          "nodeLineageTag": "5fc2ae45-95ea-5ff1-9552-ae93fdea04b6",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2892.5097732123681,
+            "y": 672.198685289781
+          },
+          "nodeIndex": "ana_projection",
+          "nodeLineageTag": "438d1744-db8d-50e5-ac42-18c1626104c9",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3176.5097732123681,
+            "y": 634.198685289781
+          },
+          "nodeIndex": "ana_province",
+          "nodeLineageTag": "18b665ab-6f54-5cd0-a852-b34b12ef106b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Toutes les tables",

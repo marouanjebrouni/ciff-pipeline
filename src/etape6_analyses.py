@@ -3,11 +3,13 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 from sklearn.cluster import KMeans
+from sklearn.decomposition import PCA
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import StandardScaler
 from sqlalchemy import create_engine
 
-from config import BRONZE, RESULTATS, URL_BASE, VERITE
+from config import BRONZE, POWERBI, RESULTATS, URL_BASE, VERITE
+from etape5_indicateurs import ecrire_classeur
 
 # type d'erreur injectée par le simulateur -> règle qui doit la trouver
 REGLE_ATTENDUE = {
@@ -33,6 +35,34 @@ def rappel_du_controle():
     return bilan.reset_index()
 
 
+def precision_du_controle():
+    """Quand une règle sonne, a-t-elle raison ? Une alerte est justifiée si la ligne cache
+    vraiment une erreur, ou si son fichier a été abîmé en entier."""
+    cachees = pd.read_csv(VERITE / "erreurs_injectees.csv")
+    tout_le_fichier = cachees["ligne"].isna() & cachees["type_erreur"].isin(
+        ["E03_libelle_non_standard", "E09_codage_sexe"])
+    fichiers_abimes = set(cachees.loc[tout_le_fichier, "fichier"])
+    fausses = cachees.dropna(subset=["ligne"])
+    fausses = set(zip(fausses["fichier"], fausses["ligne"].astype(int)))
+    paires = pd.read_csv(VERITE / "paires_livrees.csv.gz")
+    partenaire = dict(zip(zip(paires["fichier"], paires["ligne"]), paires["ligne_partenaire"]))
+
+    def justifiee(fichier, ligne, regle):
+        if (fichier, ligne) in fausses or fichier in fichiers_abimes:
+            return True
+        if regle != "R13":
+            return False
+        autre = partenaire.get((fichier, ligne))      # R13 : le partenaire Femme/Homme
+        return pd.isna(autre) or (fichier, int(autre)) in fausses
+
+    journal = pd.read_csv(RESULTATS / "journal_anomalies.csv", low_memory=False)
+    alertes = journal.dropna(subset=["ligne"])[["fichier", "ligne", "regle"]].drop_duplicates()
+    alertes["justifiee"] = [justifiee(f, int(n), r) for f, n, r in alertes.itertuples(index=False)]
+    bilan = alertes.groupby("regle")["justifiee"].agg(alertes="size", justifiees="sum")
+    bilan["precision_pct"] = (100 * bilan["justifiees"] / bilan["alertes"]).round(1)
+    return bilan.reset_index()
+
+
 def part_femmes(t, colonne):
     return 100 * t.loc[t["Sexe"] == "Femme", colonne].sum() / t[colonne].sum()
 
@@ -54,18 +84,30 @@ def impact_du_controle(base):
 
 
 def tendance_2030(base):
-    """Droite de tendance de A1.a par région, prolongée jusqu'en 2030."""
+    """Droite de tendance de A1.a par région, prolongée jusqu'en 2030, avec sa marge d'erreur."""
     regions = pd.read_sql("SELECT annee, region, a1a_nombre FROM v_a1_region ORDER BY annee",
                           base)
     pays = pd.read_sql("SELECT annee, 'Maroc' AS region, a1a_nombre FROM v_a1_national "
                        "ORDER BY annee", base)
-    lignes = []
+    bilan, detail = [], []
     for region, g in pd.concat([regions, pays]).groupby("region"):
-        droite = stats.linregress(g["annee"], g["a1a_nombre"])
-        lignes.append({"region": region, "points_par_an": droite.slope, "p_value": droite.pvalue,
-                       "r2": droite.rvalue ** 2,
-                       "projection_2030": droite.intercept + droite.slope * 2030})
-    return pd.DataFrame(lignes).round(3).sort_values("points_par_an", ascending=False)
+        x, y, n = g["annee"], g["a1a_nombre"], len(g)
+        droite = stats.linregress(x, y)
+        futur = pd.DataFrame({"region": region, "annee": np.arange(2019, 2031)})
+        futur["observe"] = futur["annee"].map(dict(zip(x, y)))
+        futur["prevision"] = droite.intercept + droite.slope * futur["annee"]
+        # intervalle de prévision à 95 % : plus on s'éloigne des données, plus il est large
+        erreur = np.sqrt(((y - droite.intercept - droite.slope * x) ** 2).sum() / (n - 2))
+        distance = (futur["annee"] - x.mean()) ** 2 / ((x - x.mean()) ** 2).sum()
+        marge = stats.t.ppf(0.975, n - 2) * erreur * np.sqrt(1 + 1 / n + distance)
+        futur["bas"], futur["haut"] = futur["prevision"] - marge, futur["prevision"] + marge
+        detail.append(futur)
+        en_2030 = futur.iloc[-1]
+        bilan.append({"region": region, "points_par_an": droite.slope, "p_value": droite.pvalue,
+                      "r2": droite.rvalue ** 2, "projection_2030": en_2030["prevision"],
+                      "bas_2030": en_2030["bas"], "haut_2030": en_2030["haut"]})
+    bilan = pd.DataFrame(bilan).round(3).sort_values("points_par_an", ascending=False)
+    return bilan, pd.concat(detail).round(2)
 
 
 def pourquoi_ca_monte(base):
@@ -81,18 +123,58 @@ def pourquoi_ca_monte(base):
     return causes.round(3).reset_index()
 
 
+PROFIL = ["en_nombre", "en_superficie", "en_valeur", "rural", "agricole", "taille_f_h"]
+
+
+def profil_des_provinces(base):
+    """Six chiffres pour décrire chaque province en 2025."""
+    t = pd.read_sql("SELECT * FROM v_propriete WHERE annee = 2025 AND nb_ok = 1 AND sup_ok = 1",
+                    base)
+    t["agricole"] = t["vocation"].str.startswith("Agricole")
+
+    def part(lignes, colonne):
+        femmes = lignes[lignes["sexe"] == "Femme"].groupby("province")[colonne].sum()
+        return 100 * femmes / lignes.groupby("province")[colonne].sum()
+
+    terres = t[t["agricole"]].groupby(["province", "sexe"])[["superficie_ha", "nb_proprietes"]].sum()
+    taille = (terres["superficie_ha"] / terres["nb_proprietes"]).unstack()
+    return pd.DataFrame({
+        "en_nombre": part(t, "nb_proprietes"), "en_superficie": part(t, "superficie_ha"),
+        "en_valeur": part(t, "valeur_mad"), "rural": part(t[t["milieu"] == "Rural"], "nb_proprietes"),
+        "agricole": part(t[t["agricole"]], "nb_proprietes"),
+        "taille_f_h": taille["Femme"] / taille["Homme"]}).dropna()
+
+
 def groupes_de_provinces(base):
-    """K-means : rassemble les provinces qui se ressemblent (3 indicateurs, année 2025)."""
-    t = pd.read_sql("SELECT * FROM v_a1_province WHERE annee = 2025 ORDER BY province", base)
-    x = StandardScaler().fit_transform(t[["a1a_nombre", "a1b_superficie", "a1c_valeur"]])
+    """K-means : rassemble les provinces qui se ressemblent, puis ACP pour les dessiner."""
+    t = profil_des_provinces(base)
+    x = StandardScaler().fit_transform(t[PROFIL])      # tous les chiffres à la même échelle
     essais = {k: KMeans(k, n_init=20, random_state=0).fit_predict(x) for k in range(2, 7)}
     notes = {k: silhouette_score(x, groupes) for k, groupes in essais.items()}
-    meilleur = max(notes, key=notes.get)
-    print(f"  k-means : {meilleur} groupes (silhouette {notes[meilleur]:.2f})")
-    t["groupe"] = essais[meilleur]
-    ordre = t.groupby("groupe")["a1a_nombre"].mean().rank().astype(int)
-    t["groupe"] = t["groupe"].map(ordre)          # groupe 1 = plus faible part de femmes
-    return t.round(2)
+    # à qualité presque égale (0,005 près), on préfère plus de groupes : c'est plus précis
+    choix = max(k for k, note in notes.items() if note >= max(notes.values()) - 0.005)
+    acp = PCA(2)
+    t[["axe1", "axe2"]] = acp.fit_transform(x)
+    t["groupe"] = essais[choix]
+    ordre = t.groupby("groupe")["en_nombre"].mean().rank().astype(int)
+    t["groupe"] = t["groupe"].map(ordre)               # groupe 1 = plus faible part de femmes
+    if t["axe1"].corr(t["en_nombre"]) < 0:
+        t["axe1"] *= -1                                # à droite = plus d'accès des femmes
+    print(f"  k-means : {choix} groupes (silhouette {notes[choix]:.2f}), "
+          f"ACP : {100 * acp.explained_variance_ratio_.sum():.0f} % de l'information")
+    regions = pd.read_sql("SELECT DISTINCT province, region FROM v_a1_province", base)
+    return regions.merge(t.reset_index(), on="province").sort_values("province").round(2)
+
+
+def superficie_moyenne(base):
+    """Taille moyenne d'une propriété agricole, par région et par sexe, en 2025."""
+    t = pd.read_sql("""
+        SELECT region, sexe, SUM(superficie_ha) / SUM(nb_proprietes) AS moyenne_ha
+        FROM v_propriete
+        WHERE annee = 2025 AND sup_ok = 1 AND nb_ok = 1
+          AND vocation IN ('Agricole en Bour', 'Agricole en irrigué')
+        GROUP BY region, sexe""", base)
+    return t.pivot(index="region", columns="sexe", values="moyenne_ha").round(2).reset_index()
 
 
 def test_superficie(base):
@@ -113,17 +195,26 @@ def test_superficie(base):
 
 def main():
     base = create_engine(URL_BASE)
+    tendance, projection = tendance_2030(base)
     analyses = {
         "rappel_controle": rappel_du_controle(),
+        "precision_controle": precision_du_controle(),
         "impact_controle": impact_du_controle(base),
-        "tendance_2030": tendance_2030(base),
+        "tendance_2030": tendance,
+        "projection_2030": projection,
         "pourquoi_ca_monte": pourquoi_ca_monte(base),
         "groupes_provinces": groupes_de_provinces(base),
+        "superficie_moyenne": superficie_moyenne(base),
         "test_superficie": test_superficie(base),
     }
     with pd.ExcelWriter(RESULTATS / "analyses.xlsx") as classeur:
         for nom, tableau in analyses.items():
             tableau.to_excel(classeur, sheet_name=nom, index=False)
+    # trois tableaux servent aussi à la page « Analyses » de Power BI
+    ecrire_classeur(POWERBI / "analyses_ciff.xlsx", {
+        "ana_projection": analyses["projection_2030"],
+        "ana_contribution": analyses["pourquoi_ca_monte"],
+        "ana_province": analyses["groupes_provinces"]})
     print(analyses["impact_controle"].to_string(index=False))
     causes = analyses["pourquoi_ca_monte"][["progression", "structure"]].sum()
     print(f"  hausse 2019-2025 : progression {causes['progression']:+.2f} pt, "

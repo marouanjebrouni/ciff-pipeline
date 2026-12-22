@@ -95,6 +95,21 @@
               "queryRef": "_Mesures.A1.c Valeur",
               "nativeQueryRef": "A1.c Valeur",
               "displayName": "Valeur"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Tendance par an"
+                }
+              },
+              "queryRef": "_Mesures.Tendance par an",
+              "nativeQueryRef": "Tendance par an",
+              "displayName": "Points par an"
             }
           ]
         }
@@ -117,42 +132,6 @@
         ]
       }
     },
-    "expansionStates": [
-      {
-        "roles": [
-          "Rows"
-        ],
-        "levels": [
-          {
-            "queryRefs": [
-              "dim_region.region"
-            ],
-            "isCollapsed": true,
-            "identityKeys": [
-              {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_region"
-                    }
-                  },
-                  "Property": "region"
-                }
-              }
-            ],
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "dim_province.province"
-            ],
-            "isCollapsed": true,
-            "isPinned": true
-          }
-        ],
-        "root": {}
-      }
-    ],
     "objects": {
       "grid": [
         {
@@ -292,7 +271,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "270D"
+                  "Value": "240D"
                 }
               }
             }
@@ -320,7 +299,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "120D"
+                  "Value": "95D"
                 }
               }
             }
@@ -334,13 +313,27 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "120D"
+                  "Value": "80D"
                 }
               }
             }
           },
           "selector": {
             "metadata": "_Mesures.A1.c Valeur"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "110D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Mesures.Tendance par an"
           }
         }
       ]
