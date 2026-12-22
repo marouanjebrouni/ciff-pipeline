@@ -118,3 +118,4 @@ table fact_revendication
 				    Types = Table.TransformColumnTypes(Donnees, {{"annee_id", Int64.Type}, {"region_id", Int64.Type}, {"sexe_id", Int64.Type}, {"nature_id", Int64.Type}, {"recours_id", Int64.Type}, {"lot_id", type text}, {"nb_cas", Int64.Type}, {"superficie_ha", type number}, {"nb_resolus", Int64.Type}, {"nb_ok", Int64.Type}, {"sup_ok", Int64.Type}}, "en-US")
 				in
 				    Types
+

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "be91fb0d6e7856fe951c",
   "position": {
     "x": 750,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_milieu.milieu",
-              "nativeQueryRef": "milieu"
+              "nativeQueryRef": "milieu",
+              "active": true
             }
           ]
         }

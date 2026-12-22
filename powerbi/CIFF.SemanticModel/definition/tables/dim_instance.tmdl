@@ -28,3 +28,4 @@ table dim_instance
 				    Types = Table.TransformColumnTypes(Donnees, {{"instance_id", Int64.Type}, {"instance", type text}}, "en-US")
 				in
 				    Types
+

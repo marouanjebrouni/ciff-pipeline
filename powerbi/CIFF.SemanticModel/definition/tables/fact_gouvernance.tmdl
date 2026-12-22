@@ -79,3 +79,4 @@ table fact_gouvernance
 				    Types = Table.TransformColumnTypes(Donnees, {{"annee_id", Int64.Type}, {"region_id", Int64.Type}, {"instance_id", Int64.Type}, {"sexe_id", Int64.Type}, {"lot_id", type text}, {"nb_membres", Int64.Type}, {"nb_ok", Int64.Type}}, "en-US")
 				in
 				    Types
+

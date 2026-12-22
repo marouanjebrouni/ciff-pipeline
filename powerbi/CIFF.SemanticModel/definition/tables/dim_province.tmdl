@@ -38,3 +38,4 @@ table dim_province
 				    Types = Table.TransformColumnTypes(Donnees, {{"province_id", Int64.Type}, {"province", type text}, {"region_id", Int64.Type}}, "en-US")
 				in
 				    Types
+

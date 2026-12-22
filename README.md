@@ -1,10 +1,14 @@
 # Pipeline de données CIFF : femmes et foncier au Maroc
 
+[![Pipeline CIFF](https://github.com/marouanjebrouni/ciff-pipeline/actions/workflows/ciff.yml/badge.svg)](https://github.com/marouanjebrouni/ciff-pipeline/actions)
+
+**[Voir le site](https://marouanjebrouni.github.io/ciff-pipeline/)**, publié automatiquement par GitHub Actions.
+
 > **Toutes les données de ce dépôt sont simulées.** Elles sont fabriquées par `simulation/simuler_donnees.py`.
 > Aucun chiffre ne vient de l'ANCFCC, de la DGI, de la DSS, du ministère de la Justice ou du ministère de l'Intérieur.
 > Ce projet n'est pas un produit officiel du CIFF ni du Pôle Digital. Il montre une méthode.
 
-Projet d'apprentissage de Marouan Jebrouni, inspiré de la plateforme du Centre d'Inclusion des Femmes au Foncier étudiée pendant un stage en 2024. Code préparé avec l'aide d'une IA (Claude), puis refait et étudié étape par étape.
+Projet d'apprentissage de Marouan Jebrouni, inspiré de la plateforme du Centre d'Inclusion des Femmes au Foncier étudiée pendant un stage en 2024. Code préparé avec l'aide d'une IA (Claude).
 
 ## Ce que fait le projet
 
@@ -27,13 +31,13 @@ Sans contrôle qualité, la part des femmes en superficie (A1.b) passe de 52,6 %
 
 ## Tableau de bord Power BI (données simulées)
 
-![Vue d'ensemble](powerbi/captures/1_vue_ensemble.png)
+![Le rapport dans Power BI Desktop](powerbi/captures/0_power_bi_desktop.png)
 
 | Territoires | Droits et gouvernance | Qualité des fichiers |
 |---|---|---|
 | ![Territoires](powerbi/captures/2_territoires.png) | ![Droits et gouvernance](powerbi/captures/3_droits_gouvernance.png) | ![Qualité des fichiers](powerbi/captures/4_qualite.png) |
 
-Modèle en étoile de 19 tables, 31 relations, 28 mesures DAX, 4 pages. Pour l'ouvrir : `powerbi/CIFF.pbip` dans Power BI Desktop, puis **Actualiser**. Si le fichier Excel n'est pas trouvé, corriger le paramètre `Dossier` (Transformer les données > Modifier les paramètres).
+Modèle en étoile de 19 tables, 31 relations, 28 mesures DAX, 4 pages. Pour l'ouvrir : `powerbi/CIFF.pbix` (données incluses), ou `powerbi/CIFF.pbip` (version texte, suivie par Git) puis **Actualiser**. Si le fichier Excel n'est pas trouvé, corriger le paramètre `Dossier` (Transformer les données > Modifier les paramètres).
 
 ## Lancer le projet
 

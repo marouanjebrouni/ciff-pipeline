@@ -94,3 +94,4 @@ table dim_lot
 				    Types = Table.TransformColumnTypes(Donnees, {{"lot_id", type text}, {"fichier", type text}, {"source", type text}, {"type_fichier", type text}, {"date_reception", type text}, {"echeance", type text}, {"lignes_recues", Int64.Type}, {"lignes_en_anomalie", Int64.Type}, {"retard_jours", Int64.Type}, {"score_qualite", type number}}, "en-US")
 				in
 				    Types
+

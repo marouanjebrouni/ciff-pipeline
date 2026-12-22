@@ -1,2 +1,5 @@
 expression Dossier = "C:\Users\hp\Desktop\ciff-pipeline\powerbi\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 5b253b74-8b33-51b6-912b-1e6771e27cd7
+
+	annotation PBI_ResultType = Text
+

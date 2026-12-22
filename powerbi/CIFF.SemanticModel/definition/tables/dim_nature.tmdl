@@ -28,3 +28,4 @@ table dim_nature
 				    Types = Table.TransformColumnTypes(Donnees, {{"nature_id", Int64.Type}, {"nature", type text}}, "en-US")
 				in
 				    Types
+

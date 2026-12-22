@@ -28,3 +28,4 @@ table dim_sexe
 				    Types = Table.TransformColumnTypes(Donnees, {{"sexe_id", Int64.Type}, {"sexe", type text}}, "en-US")
 				in
 				    Types
+

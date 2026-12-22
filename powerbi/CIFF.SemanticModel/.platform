@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "CIFF"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "04d5477f-e7b2-407c-947b-96b342aa26c0"
+  }
+}

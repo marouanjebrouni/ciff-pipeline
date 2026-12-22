@@ -121,3 +121,4 @@ relationship b42e194c-7dd7-5baa-8f3b-fea51d0d7ca2
 relationship c6434530-d51f-5189-a467-eb9c591dc9ac
 	fromColumn: fact_gouvernance.lot_id
 	toColumn: dim_lot.lot_id
+

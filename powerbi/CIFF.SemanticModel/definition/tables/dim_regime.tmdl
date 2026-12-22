@@ -28,3 +28,4 @@ table dim_regime
 				    Types = Table.TransformColumnTypes(Donnees, {{"regime_id", Int64.Type}, {"regime", type text}}, "en-US")
 				in
 				    Types
+

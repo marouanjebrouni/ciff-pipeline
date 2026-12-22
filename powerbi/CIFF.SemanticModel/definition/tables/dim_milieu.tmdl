@@ -28,3 +28,4 @@ table dim_milieu
 				    Types = Table.TransformColumnTypes(Donnees, {{"milieu_id", Int64.Type}, {"milieu", type text}}, "en-US")
 				in
 				    Types
+

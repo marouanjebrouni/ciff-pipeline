@@ -1,7 +1,7 @@
 table _Mesures
 	lineageTag: c52e537a-20d1-5844-a586-11759b474dd7
 
-	measure 'Propriétés' = CALCULATE ( SUM ( fact_propriete[nb_proprietes] ), fact_propriete[nb_ok] = 1 )
+	measure Propriétés = CALCULATE ( SUM ( fact_propriete[nb_proprietes] ), fact_propriete[nb_ok] = 1 )
 		formatString: #,0
 		displayFolder: 1. A1 accès par propriété
 		lineageTag: 136ca89c-8740-5f06-a7f7-48d77c33ce6c
@@ -16,7 +16,7 @@ table _Mesures
 		displayFolder: 1. A1 accès par propriété
 		lineageTag: 40eec659-8f25-5a47-92f7-320182d1d360
 
-	measure 'Superficie' = CALCULATE ( SUM ( fact_propriete[superficie_ha] ), fact_propriete[sup_ok] = 1 )
+	measure Superficie = CALCULATE ( SUM ( fact_propriete[superficie_ha] ), fact_propriete[sup_ok] = 1 )
 		formatString: #,0
 		displayFolder: 1. A1 accès par propriété
 		lineageTag: 78e02fbb-8087-5049-86d3-16277a06f315
@@ -26,7 +26,7 @@ table _Mesures
 		displayFolder: 1. A1 accès par propriété
 		lineageTag: 190f9d81-9bbf-584a-a872-ab5e025ab8f6
 
-	measure 'Valeur' = CALCULATE ( SUM ( fact_propriete[valeur_mad] ), fact_propriete[val_ok] = 1 )
+	measure Valeur = CALCULATE ( SUM ( fact_propriete[valeur_mad] ), fact_propriete[val_ok] = 1 )
 		formatString: #,0
 		displayFolder: 1. A1 accès par propriété
 		lineageTag: 955f9523-0b21-5945-88c0-51c16048ebe6
@@ -46,7 +46,7 @@ table _Mesures
 		displayFolder: 2. l'évolution
 		lineageTag: dc8ab6a0-4ae5-59dd-8291-89b3223831f5
 
-	measure 'Exploitations' = CALCULATE ( SUM ( fact_exploitation[nb_exploitations] ), fact_exploitation[nb_ok] = 1 )
+	measure Exploitations = CALCULATE ( SUM ( fact_exploitation[nb_exploitations] ), fact_exploitation[nb_ok] = 1 )
 		formatString: #,0
 		displayFolder: 3. A2 accès par exploitation
 		lineageTag: d9e28e09-835d-5f71-8c3d-2ce11465c30e
@@ -76,7 +76,7 @@ table _Mesures
 		displayFolder: 4. A3 exercice des droits
 		lineageTag: 9af48e9b-882a-5222-9cf6-7e15b3543007
 
-	measure 'Hypothéquées' = CALCULATE ( SUM ( fact_propriete[nb_hypotheque] ), fact_propriete[nb_ok] = 1, dim_sexe[sexe] = "Femme" )
+	measure Hypothéquées = CALCULATE ( SUM ( fact_propriete[nb_hypotheque] ), fact_propriete[nb_ok] = 1, dim_sexe[sexe] = "Femme" )
 		formatString: #,0
 		displayFolder: 4. A3 exercice des droits
 		lineageTag: b39f91ed-8d61-54a1-ba75-c546c4770b02
@@ -86,7 +86,7 @@ table _Mesures
 		displayFolder: 4. A3 exercice des droits
 		lineageTag: c5192ab4-d321-5d94-86ec-a3481b6f31db
 
-	measure 'Cas' = CALCULATE ( SUM ( fact_revendication[nb_cas] ), fact_revendication[nb_ok] = 1 )
+	measure Cas = CALCULATE ( SUM ( fact_revendication[nb_cas] ), fact_revendication[nb_ok] = 1 )
 		formatString: #,0
 		displayFolder: 5. A4 revendication des droits
 		lineageTag: bbfaae87-0f97-5f8c-9453-db93d5a1766d
@@ -121,7 +121,7 @@ table _Mesures
 		displayFolder: 5. A4 revendication des droits
 		lineageTag: e05c9624-388b-5562-a0e4-769c512f297b
 
-	measure 'Membres' = CALCULATE ( SUM ( fact_gouvernance[nb_membres] ), fact_gouvernance[nb_ok] = 1 )
+	measure Membres = CALCULATE ( SUM ( fact_gouvernance[nb_membres] ), fact_gouvernance[nb_ok] = 1 )
 		formatString: #,0
 		displayFolder: 6. G1.1 présence dans les instances
 		lineageTag: c907a194-1d96-5a61-aaad-9a5946c07008
@@ -155,3 +155,4 @@ table _Mesures
 				    Table = #table(type table [Vide = text], {})
 				in
 				    Table
+

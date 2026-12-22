@@ -28,3 +28,4 @@ table dim_recours
 				    Types = Table.TransformColumnTypes(Donnees, {{"recours_id", Int64.Type}, {"recours", type text}}, "en-US")
 				in
 				    Types
+

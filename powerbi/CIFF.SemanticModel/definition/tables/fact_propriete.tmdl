@@ -167,3 +167,4 @@ table fact_propriete
 				    Types = Table.TransformColumnTypes(Donnees, {{"annee_id", Int64.Type}, {"province_id", Int64.Type}, {"sexe_id", Int64.Type}, {"vocation_id", Int64.Type}, {"statut_id", Int64.Type}, {"milieu_id", Int64.Type}, {"regime_id", Int64.Type}, {"lot_id", type text}, {"nb_proprietes", Int64.Type}, {"superficie_ha", type number}, {"valeur_mad", type number}, {"nb_expl_directe", Int64.Type}, {"nb_hypotheque", Int64.Type}, {"nb_ok", Int64.Type}, {"sup_ok", Int64.Type}, {"val_ok", Int64.Type}}, "en-US")
 				in
 				    Types
+

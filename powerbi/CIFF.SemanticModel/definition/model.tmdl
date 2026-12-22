@@ -8,6 +8,10 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
+annotation PBI_QueryOrder = ["_Mesures","dim_annee","dim_region","dim_province","dim_sexe","dim_vocation","dim_statut","dim_milieu","dim_regime","dim_tranche","dim_mode","dim_nature","dim_recours","dim_instance","dim_lot","fact_propriete","fact_age","fact_exploitation","fact_revendication","fact_gouvernance","Dossier"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
 ref table _Mesures
 ref table dim_annee
 ref table dim_region
@@ -28,3 +32,6 @@ ref table fact_age
 ref table fact_exploitation
 ref table fact_revendication
 ref table fact_gouvernance
+
+ref cultureInfo fr-FR
+

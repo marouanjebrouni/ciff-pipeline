@@ -28,3 +28,4 @@ table dim_tranche
 				    Types = Table.TransformColumnTypes(Donnees, {{"tranche_id", Int64.Type}, {"tranche", type text}}, "en-US")
 				in
 				    Types
+

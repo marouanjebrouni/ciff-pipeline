@@ -29,3 +29,4 @@ table dim_annee
 				    Types = Table.TransformColumnTypes(Donnees, {{"annee_id", Int64.Type}, {"annee", Int64.Type}}, "en-US")
 				in
 				    Types
+

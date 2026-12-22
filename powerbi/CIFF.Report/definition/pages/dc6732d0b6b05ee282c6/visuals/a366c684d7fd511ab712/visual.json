@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "a366c684d7fd511ab712",
   "position": {
     "x": 16,
@@ -28,8 +28,8 @@
               },
               "queryRef": "dim_region.region",
               "nativeQueryRef": "region",
-              "displayName": "Région",
-              "active": true
+              "active": true,
+              "displayName": "Région"
             },
             {
               "field": {
@@ -44,8 +44,8 @@
               },
               "queryRef": "dim_province.province",
               "nativeQueryRef": "province",
-              "displayName": "Province",
-              "active": false
+              "active": false,
+              "displayName": "Province"
             }
           ]
         },
@@ -117,6 +117,42 @@
         ]
       }
     },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "dim_region.region"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_region"
+                    }
+                  },
+                  "Property": "region"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "dim_province.province"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
     "objects": {
       "grid": [
         {
@@ -144,7 +180,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },

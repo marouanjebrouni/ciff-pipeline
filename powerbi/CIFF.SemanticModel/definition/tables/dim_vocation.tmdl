@@ -28,3 +28,4 @@ table dim_vocation
 				    Types = Table.TransformColumnTypes(Donnees, {{"vocation_id", Int64.Type}, {"vocation", type text}}, "en-US")
 				in
 				    Types
+
