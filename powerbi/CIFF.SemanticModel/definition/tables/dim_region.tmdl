@@ -1,0 +1,48 @@
+table dim_region
+	lineageTag: c50ebd83-2811-504d-80c6-e73b0ef4afea
+
+	column region_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c0c0670c-30ea-502a-bb7f-8f3aef9242f6
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = User
+
+	column code
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 93f97b1f-9c09-59cb-b11e-37473c5559b0
+		summarizeBy: none
+		sourceColumn: code
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		lineageTag: 34bcdfab-14e1-5fc4-b923-2c285cb59432
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column abr
+		dataType: string
+		lineageTag: 23a4c7b2-c46a-502f-ae7e-029ecb7df2c3
+		summarizeBy: none
+		sourceColumn: abr
+
+		annotation SummarizationSetBy = User
+
+	partition dim_region = m
+		mode: import
+		source =
+				let
+				    Classeur = Excel.Workbook(File.Contents(Dossier & "modele_ciff.xlsx"), null, true),
+				    Donnees = Classeur{[Item="dim_region",Kind="Table"]}[Data],
+				    Types = Table.TransformColumnTypes(Donnees, {{"region_id", Int64.Type}, {"code", Int64.Type}, {"region", type text}, {"abr", type text}}, "en-US")
+				in
+				    Types

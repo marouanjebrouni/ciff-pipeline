@@ -1,0 +1,30 @@
+table dim_statut
+	lineageTag: 0c7ed3ed-295e-51f6-a9d6-3a161d6fa603
+
+	column statut_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7d7ff19e-233a-5aff-801a-468e43ddb715
+		summarizeBy: none
+		sourceColumn: statut_id
+
+		annotation SummarizationSetBy = User
+
+	column statut
+		dataType: string
+		lineageTag: ec451a6e-f896-5308-9fb6-9ea920aefa12
+		summarizeBy: none
+		sourceColumn: statut
+
+		annotation SummarizationSetBy = User
+
+	partition dim_statut = m
+		mode: import
+		source =
+				let
+				    Classeur = Excel.Workbook(File.Contents(Dossier & "modele_ciff.xlsx"), null, true),
+				    Donnees = Classeur{[Item="dim_statut",Kind="Table"]}[Data],
+				    Types = Table.TransformColumnTypes(Donnees, {{"statut_id", Int64.Type}, {"statut", type text}}, "en-US")
+				in
+				    Types

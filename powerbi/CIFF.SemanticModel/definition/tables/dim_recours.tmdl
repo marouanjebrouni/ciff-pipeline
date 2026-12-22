@@ -1,0 +1,30 @@
+table dim_recours
+	lineageTag: d57aa568-7b67-5e14-ab28-64eadaee25c1
+
+	column recours_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 88e94d75-dabb-5260-9548-89e45070c345
+		summarizeBy: none
+		sourceColumn: recours_id
+
+		annotation SummarizationSetBy = User
+
+	column recours
+		dataType: string
+		lineageTag: ce1a43a9-9df8-519c-be13-07eb936f0997
+		summarizeBy: none
+		sourceColumn: recours
+
+		annotation SummarizationSetBy = User
+
+	partition dim_recours = m
+		mode: import
+		source =
+				let
+				    Classeur = Excel.Workbook(File.Contents(Dossier & "modele_ciff.xlsx"), null, true),
+				    Donnees = Classeur{[Item="dim_recours",Kind="Table"]}[Data],
+				    Types = Table.TransformColumnTypes(Donnees, {{"recours_id", Int64.Type}, {"recours", type text}}, "en-US")
+				in
+				    Types

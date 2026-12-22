@@ -1,0 +1,81 @@
+table fact_gouvernance
+	lineageTag: 28521a6c-40d3-5482-9160-618fe727e5c2
+
+	column annee_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: af88fb2a-e609-5e92-9b4a-4be9916c7489
+		summarizeBy: none
+		sourceColumn: annee_id
+
+		annotation SummarizationSetBy = User
+
+	column region_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1d3dfc61-27b7-598a-82a3-3ed8ca0e320f
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = User
+
+	column instance_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8c8e2011-a2ec-5485-9ef6-e1078fce157e
+		summarizeBy: none
+		sourceColumn: instance_id
+
+		annotation SummarizationSetBy = User
+
+	column sexe_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 86948f40-440c-56ee-b1e1-312851aae7fe
+		summarizeBy: none
+		sourceColumn: sexe_id
+
+		annotation SummarizationSetBy = User
+
+	column lot_id
+		dataType: string
+		isHidden
+		lineageTag: f91e0537-34a1-5583-88af-731d4de54773
+		summarizeBy: none
+		sourceColumn: lot_id
+
+		annotation SummarizationSetBy = User
+
+	column nb_membres
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ed75203b-aef6-5db5-a702-7010c395662f
+		summarizeBy: none
+		sourceColumn: nb_membres
+
+		annotation SummarizationSetBy = User
+
+	column nb_ok
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f7f15a4d-72be-5fa6-bdce-af979dd40d04
+		summarizeBy: none
+		sourceColumn: nb_ok
+
+		annotation SummarizationSetBy = User
+
+	partition fact_gouvernance = m
+		mode: import
+		source =
+				let
+				    Classeur = Excel.Workbook(File.Contents(Dossier & "modele_ciff.xlsx"), null, true),
+				    Donnees = Classeur{[Item="fact_gouvernance",Kind="Table"]}[Data],
+				    Types = Table.TransformColumnTypes(Donnees, {{"annee_id", Int64.Type}, {"region_id", Int64.Type}, {"instance_id", Int64.Type}, {"sexe_id", Int64.Type}, {"lot_id", type text}, {"nb_membres", Int64.Type}, {"nb_ok", Int64.Type}}, "en-US")
+				in
+				    Types

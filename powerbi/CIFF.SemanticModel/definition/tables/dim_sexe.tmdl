@@ -1,0 +1,30 @@
+table dim_sexe
+	lineageTag: 74f98c45-d0de-50b0-b3bd-26173e9da5dd
+
+	column sexe_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8963c992-4bd1-58e5-b2ff-ced22500f892
+		summarizeBy: none
+		sourceColumn: sexe_id
+
+		annotation SummarizationSetBy = User
+
+	column sexe
+		dataType: string
+		lineageTag: 52433ed8-29af-5f64-9e44-8aba849a8b66
+		summarizeBy: none
+		sourceColumn: sexe
+
+		annotation SummarizationSetBy = User
+
+	partition dim_sexe = m
+		mode: import
+		source =
+				let
+				    Classeur = Excel.Workbook(File.Contents(Dossier & "modele_ciff.xlsx"), null, true),
+				    Donnees = Classeur{[Item="dim_sexe",Kind="Table"]}[Data],
+				    Types = Table.TransformColumnTypes(Donnees, {{"sexe_id", Int64.Type}, {"sexe", type text}}, "en-US")
+				in
+				    Types

@@ -1,0 +1,53 @@
+# Trois services qui travaillent ensemble :
+#   base      la base de données PostgreSQL
+#   pipeline  notre projet, qui remplit cette base
+#   airflow   le planificateur (démarre seulement avec le profil « airflow »)
+services:
+  base:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ciff
+      POSTGRES_PASSWORD: ${MOT_DE_PASSE:?Crée le fichier .env}
+      POSTGRES_DB: ciff
+    ports:
+      - "5433:5432"
+    volumes:
+      - donnees_base:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ciff -d ciff"]
+      interval: 5s
+      retries: 12
+
+  pipeline:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://ciff:${MOT_DE_PASSE}@base:5432/ciff
+    volumes:
+      - ./resultats:/projet/resultats
+      - ./powerbi:/projet/powerbi
+      - ./site:/projet/site
+    depends_on:
+      base:
+        condition: service_healthy
+
+  airflow:
+    profiles: ["airflow"]
+    build:
+      context: .
+      dockerfile: airflow/Dockerfile
+    command: standalone
+    environment:
+      DATABASE_URL: postgresql://ciff:${MOT_DE_PASSE}@base:5432/ciff
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - .:/opt/projet
+    depends_on:
+      base:
+        condition: service_healthy
+
+volumes:
+  donnees_base:

@@ -1,0 +1,123 @@
+relationship d3c072dc-51c9-5d2b-862a-7ec05450b237
+	fromColumn: dim_province.region_id
+	toColumn: dim_region.region_id
+
+relationship 5c36688c-3335-5b75-bcbb-0f5b1f76675d
+	fromColumn: fact_propriete.annee_id
+	toColumn: dim_annee.annee_id
+
+relationship 1d679bc4-93dd-51d5-a558-f9d3c571109b
+	fromColumn: fact_propriete.province_id
+	toColumn: dim_province.province_id
+
+relationship ff99327b-f38b-58f8-a734-0ce715e40d4f
+	fromColumn: fact_propriete.sexe_id
+	toColumn: dim_sexe.sexe_id
+
+relationship fe4eb23f-f025-5d5f-bc06-047ed5a74145
+	fromColumn: fact_propriete.vocation_id
+	toColumn: dim_vocation.vocation_id
+
+relationship 718041ff-2f1d-5234-9620-766cc4166e7d
+	fromColumn: fact_propriete.statut_id
+	toColumn: dim_statut.statut_id
+
+relationship 8c2c1c1f-3612-5410-ab85-cd6b2d14d5ad
+	fromColumn: fact_propriete.milieu_id
+	toColumn: dim_milieu.milieu_id
+
+relationship 22cab965-5b98-547e-8e34-1a21976c08a3
+	fromColumn: fact_propriete.regime_id
+	toColumn: dim_regime.regime_id
+
+relationship ecf36d45-4d4b-5df3-8b51-e23be5bd5db9
+	fromColumn: fact_propriete.lot_id
+	toColumn: dim_lot.lot_id
+
+relationship e152262d-780e-5a9e-8a0d-4b3fef213b01
+	fromColumn: fact_age.annee_id
+	toColumn: dim_annee.annee_id
+
+relationship ebf40d6e-8878-5837-a4bc-92d9781fe512
+	fromColumn: fact_age.province_id
+	toColumn: dim_province.province_id
+
+relationship ba31eaae-4c0f-5f6c-a33d-4e14b5ace8aa
+	fromColumn: fact_age.sexe_id
+	toColumn: dim_sexe.sexe_id
+
+relationship 9946b80e-b686-5d42-b35f-bd0b09a2b517
+	fromColumn: fact_age.tranche_id
+	toColumn: dim_tranche.tranche_id
+
+relationship f92912e3-9f54-55fa-8005-7faa33d6cec1
+	fromColumn: fact_age.lot_id
+	toColumn: dim_lot.lot_id
+
+relationship 48e4e845-3463-5f38-b8ee-d95a2df74153
+	fromColumn: fact_exploitation.annee_id
+	toColumn: dim_annee.annee_id
+
+relationship 07e7297f-cfdc-51c5-b9b9-078e480f79f8
+	fromColumn: fact_exploitation.province_id
+	toColumn: dim_province.province_id
+
+relationship 781e836b-f78d-5450-bfae-4d5ab05aa505
+	fromColumn: fact_exploitation.sexe_id
+	toColumn: dim_sexe.sexe_id
+
+relationship 75fb69ab-b8b7-509a-88f5-462a45d4aeea
+	fromColumn: fact_exploitation.vocation_id
+	toColumn: dim_vocation.vocation_id
+
+relationship 2dd7f0e9-af89-5a6c-a738-92d4b2228303
+	fromColumn: fact_exploitation.mode_id
+	toColumn: dim_mode.mode_id
+
+relationship e9e89ca9-4c7a-53d6-b813-54f67426197e
+	fromColumn: fact_exploitation.lot_id
+	toColumn: dim_lot.lot_id
+
+relationship 4375a2da-a07b-533f-b7a9-d74ccd5bda7c
+	fromColumn: fact_revendication.annee_id
+	toColumn: dim_annee.annee_id
+
+relationship ea0beeb1-0a8f-5ecd-ac88-b40c5af4262b
+	fromColumn: fact_revendication.region_id
+	toColumn: dim_region.region_id
+
+relationship 29373f6d-9126-5631-9b16-416e8aee9534
+	fromColumn: fact_revendication.sexe_id
+	toColumn: dim_sexe.sexe_id
+
+relationship 246e8c06-a7bf-5ad8-99f2-ff1a78bf8dfc
+	fromColumn: fact_revendication.nature_id
+	toColumn: dim_nature.nature_id
+
+relationship 522b32f3-26b7-5399-a7d3-2999c679d7e8
+	fromColumn: fact_revendication.recours_id
+	toColumn: dim_recours.recours_id
+
+relationship 0ad5de70-1322-56af-a2e9-8f79a09cde93
+	fromColumn: fact_revendication.lot_id
+	toColumn: dim_lot.lot_id
+
+relationship 1e5c4549-f7b9-5957-8beb-36053348c370
+	fromColumn: fact_gouvernance.annee_id
+	toColumn: dim_annee.annee_id
+
+relationship 52905de3-f187-5bd2-8467-18ac5f22fcb5
+	fromColumn: fact_gouvernance.region_id
+	toColumn: dim_region.region_id
+
+relationship fbdb541b-3128-59c1-9db0-156736cc7430
+	fromColumn: fact_gouvernance.instance_id
+	toColumn: dim_instance.instance_id
+
+relationship b42e194c-7dd7-5baa-8f3b-fea51d0d7ca2
+	fromColumn: fact_gouvernance.sexe_id
+	toColumn: dim_sexe.sexe_id
+
+relationship c6434530-d51f-5189-a467-eb9c591dc9ac
+	fromColumn: fact_gouvernance.lot_id
+	toColumn: dim_lot.lot_id

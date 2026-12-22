@@ -1,0 +1,31 @@
+table dim_annee
+	lineageTag: 9945b1d1-d5e9-57e5-9ba6-7b3a85d728c5
+
+	column annee_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ab69b9df-f4c0-596b-9dc8-76a3702930a1
+		summarizeBy: none
+		sourceColumn: annee_id
+
+		annotation SummarizationSetBy = User
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: 231f74f8-7048-5869-80d1-78c09a66619a
+		summarizeBy: none
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = User
+
+	partition dim_annee = m
+		mode: import
+		source =
+				let
+				    Classeur = Excel.Workbook(File.Contents(Dossier & "modele_ciff.xlsx"), null, true),
+				    Donnees = Classeur{[Item="dim_annee",Kind="Table"]}[Data],
+				    Types = Table.TransformColumnTypes(Donnees, {{"annee_id", Int64.Type}, {"annee", Int64.Type}}, "en-US")
+				in
+				    Types

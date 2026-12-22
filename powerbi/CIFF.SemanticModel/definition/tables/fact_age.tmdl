@@ -1,0 +1,119 @@
+table fact_age
+	lineageTag: 56e62450-3d41-5980-bd47-bf6c6462ec34
+
+	column annee_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: deb2412e-ea35-5bd7-b69b-d0b3879c22cb
+		summarizeBy: none
+		sourceColumn: annee_id
+
+		annotation SummarizationSetBy = User
+
+	column province_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bc41f78e-147d-55f9-859b-7b02f964bce0
+		summarizeBy: none
+		sourceColumn: province_id
+
+		annotation SummarizationSetBy = User
+
+	column sexe_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4b2c59cb-b7a5-54a2-a7fb-c7f1fe8e0759
+		summarizeBy: none
+		sourceColumn: sexe_id
+
+		annotation SummarizationSetBy = User
+
+	column tranche_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c45a5b04-4af6-55c6-8909-9382cc9868fa
+		summarizeBy: none
+		sourceColumn: tranche_id
+
+		annotation SummarizationSetBy = User
+
+	column lot_id
+		dataType: string
+		isHidden
+		lineageTag: a73a5070-3cf6-591b-9eeb-9d360e942d2b
+		summarizeBy: none
+		sourceColumn: lot_id
+
+		annotation SummarizationSetBy = User
+
+	column nb_proprietes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8c44333d-4fc6-5190-b89b-26695d0a5014
+		summarizeBy: none
+		sourceColumn: nb_proprietes
+
+		annotation SummarizationSetBy = User
+
+	column superficie_ha
+		dataType: double
+		isHidden
+		lineageTag: 9f56ed46-356b-5be6-81f2-b3c5583c1e2b
+		summarizeBy: none
+		sourceColumn: superficie_ha
+
+		annotation SummarizationSetBy = User
+
+	column valeur_mad
+		dataType: double
+		isHidden
+		lineageTag: b7d198be-2226-57b1-8791-7ed2200d825c
+		summarizeBy: none
+		sourceColumn: valeur_mad
+
+		annotation SummarizationSetBy = User
+
+	column nb_ok
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a22fb75e-9a9e-5c91-99b7-952fc11502a5
+		summarizeBy: none
+		sourceColumn: nb_ok
+
+		annotation SummarizationSetBy = User
+
+	column sup_ok
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 228db4fe-6805-54c4-af0d-8acc3d903e3e
+		summarizeBy: none
+		sourceColumn: sup_ok
+
+		annotation SummarizationSetBy = User
+
+	column val_ok
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8e432ad3-9169-5e51-8875-ad9e2694201a
+		summarizeBy: none
+		sourceColumn: val_ok
+
+		annotation SummarizationSetBy = User
+
+	partition fact_age = m
+		mode: import
+		source =
+				let
+				    Classeur = Excel.Workbook(File.Contents(Dossier & "modele_ciff.xlsx"), null, true),
+				    Donnees = Classeur{[Item="fact_age",Kind="Table"]}[Data],
+				    Types = Table.TransformColumnTypes(Donnees, {{"annee_id", Int64.Type}, {"province_id", Int64.Type}, {"sexe_id", Int64.Type}, {"tranche_id", Int64.Type}, {"lot_id", type text}, {"nb_proprietes", Int64.Type}, {"superficie_ha", type number}, {"valeur_mad", type number}, {"nb_ok", Int64.Type}, {"sup_ok", Int64.Type}, {"val_ok", Int64.Type}}, "en-US")
+				in
+				    Types

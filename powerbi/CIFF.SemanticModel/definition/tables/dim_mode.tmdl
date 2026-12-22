@@ -1,0 +1,30 @@
+table dim_mode
+	lineageTag: d5ae1125-aed0-518a-8539-c1136049c146
+
+	column mode_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 44d89b89-9fc4-51db-aa7a-b626f2855003
+		summarizeBy: none
+		sourceColumn: mode_id
+
+		annotation SummarizationSetBy = User
+
+	column mode
+		dataType: string
+		lineageTag: 9cb170d5-b829-547b-9529-7287d8c32366
+		summarizeBy: none
+		sourceColumn: mode
+
+		annotation SummarizationSetBy = User
+
+	partition dim_mode = m
+		mode: import
+		source =
+				let
+				    Classeur = Excel.Workbook(File.Contents(Dossier & "modele_ciff.xlsx"), null, true),
+				    Donnees = Classeur{[Item="dim_mode",Kind="Table"]}[Data],
+				    Types = Table.TransformColumnTypes(Donnees, {{"mode_id", Int64.Type}, {"mode", type text}}, "en-US")
+				in
+				    Types

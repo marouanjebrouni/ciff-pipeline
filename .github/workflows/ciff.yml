@@ -1,0 +1,56 @@
+# À chaque modification envoyée sur GitHub, et le 1er de chaque mois, un ordinateur de GitHub :
+#   1. relance tout le pipeline et les tests,  2. publie le site,  3. fabrique l'image Docker
+name: Pipeline CIFF
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    env:
+      BASE_CLOUD: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python run_pipeline.py
+      - run: python -m pytest -q
+      - name: Remplir la base dans le cloud
+        if: env.BASE_CLOUD != ''
+        run: python run_pipeline.py 4
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  publier:
+    needs: verifier
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4
+
+  docker:
+    needs: verifier
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker build -t ciff .
+      - run: docker run --rm ciff

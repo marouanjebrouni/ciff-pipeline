@@ -1,0 +1,96 @@
+table dim_lot
+	lineageTag: 67d49fbe-bba4-5a41-ab23-ca0459824b84
+
+	column lot_id
+		dataType: string
+		isHidden
+		lineageTag: 4177ca59-3669-5b1e-9ced-9ee76ff1e3bd
+		summarizeBy: none
+		sourceColumn: lot_id
+
+		annotation SummarizationSetBy = User
+
+	column fichier
+		dataType: string
+		lineageTag: d0f80346-2036-56f8-b23c-92988fc50cf4
+		summarizeBy: none
+		sourceColumn: fichier
+
+		annotation SummarizationSetBy = User
+
+	column source
+		dataType: string
+		lineageTag: 0af07a49-fb5b-5266-bfce-19ec0d51e04f
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = User
+
+	column type_fichier
+		dataType: string
+		lineageTag: 46b7ffec-048a-5859-8a9a-89d8fee57377
+		summarizeBy: none
+		sourceColumn: type_fichier
+
+		annotation SummarizationSetBy = User
+
+	column date_reception
+		dataType: string
+		lineageTag: 2478fa66-af62-539e-bb3b-03da7df2eda1
+		summarizeBy: none
+		sourceColumn: date_reception
+
+		annotation SummarizationSetBy = User
+
+	column echeance
+		dataType: string
+		lineageTag: 406c3b56-6d9e-5d4a-88b7-f6a1310578f3
+		summarizeBy: none
+		sourceColumn: echeance
+
+		annotation SummarizationSetBy = User
+
+	column lignes_recues
+		dataType: int64
+		formatString: 0
+		lineageTag: 32fc4717-6c4f-55be-9547-d7c428640ebf
+		summarizeBy: none
+		sourceColumn: lignes_recues
+
+		annotation SummarizationSetBy = User
+
+	column lignes_en_anomalie
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c626a8f-89ca-5922-96d1-ebae56737e90
+		summarizeBy: none
+		sourceColumn: lignes_en_anomalie
+
+		annotation SummarizationSetBy = User
+
+	column retard_jours
+		dataType: int64
+		formatString: 0
+		lineageTag: 07ba10b6-6039-571e-bf51-be012e5b5c31
+		summarizeBy: none
+		sourceColumn: retard_jours
+
+		annotation SummarizationSetBy = User
+
+	column score_qualite
+		dataType: double
+		lineageTag: a30ea445-e57b-547b-8518-0d2a0e26a20d
+		summarizeBy: none
+		sourceColumn: score_qualite
+
+		annotation SummarizationSetBy = User
+
+	partition dim_lot = m
+		mode: import
+		source =
+				let
+				    Classeur = Excel.Workbook(File.Contents(Dossier & "modele_ciff.xlsx"), null, true),
+				    Donnees = Classeur{[Item="dim_lot",Kind="Table"]}[Data],
+				    Types = Table.TransformColumnTypes(Donnees, {{"lot_id", type text}, {"fichier", type text}, {"source", type text}, {"type_fichier", type text}, {"date_reception", type text}, {"echeance", type text}, {"lignes_recues", Int64.Type}, {"lignes_en_anomalie", Int64.Type}, {"retard_jours", Int64.Type}, {"score_qualite", type number}}, "en-US")
+				in
+				    Types

@@ -1,0 +1,30 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table _Mesures
+ref table dim_annee
+ref table dim_region
+ref table dim_province
+ref table dim_sexe
+ref table dim_vocation
+ref table dim_statut
+ref table dim_milieu
+ref table dim_regime
+ref table dim_tranche
+ref table dim_mode
+ref table dim_nature
+ref table dim_recours
+ref table dim_instance
+ref table dim_lot
+ref table fact_propriete
+ref table fact_age
+ref table fact_exploitation
+ref table fact_revendication
+ref table fact_gouvernance

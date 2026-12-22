@@ -1,0 +1,8 @@
+# Ce que Git ne doit pas envoyer sur internet
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+data/2_bronze/
+data/3_silver/
+data/4_gold/

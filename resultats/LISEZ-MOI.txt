@@ -1,0 +1,3 @@
+DONNEES SIMULEES
+Les fichiers de ce dossier viennent de donnees fabriquees par simulation/simuler_donnees.py.
+Les noms des institutions servent seulement a imiter le format des livraisons : les notes et les erreurs ne les concernent pas.

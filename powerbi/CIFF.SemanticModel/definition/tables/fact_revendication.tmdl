@@ -1,0 +1,120 @@
+table fact_revendication
+	lineageTag: afadbfe1-4ef1-5bcc-9d9e-da4b739672a0
+
+	column annee_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 856b2680-3f8a-5b7b-b685-070a3eda3086
+		summarizeBy: none
+		sourceColumn: annee_id
+
+		annotation SummarizationSetBy = User
+
+	column region_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 08537cbd-1478-5c1c-8ed0-da42100f5b84
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = User
+
+	column sexe_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0d23a110-b18c-5290-a417-92bf290d6de7
+		summarizeBy: none
+		sourceColumn: sexe_id
+
+		annotation SummarizationSetBy = User
+
+	column nature_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f4e2af22-dee4-5564-bd2e-c387ef3d261a
+		summarizeBy: none
+		sourceColumn: nature_id
+
+		annotation SummarizationSetBy = User
+
+	column recours_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6302320a-f73b-559f-97ef-7ee462114165
+		summarizeBy: none
+		sourceColumn: recours_id
+
+		annotation SummarizationSetBy = User
+
+	column lot_id
+		dataType: string
+		isHidden
+		lineageTag: 718bd520-aa08-5b55-bf55-f9e88ef00344
+		summarizeBy: none
+		sourceColumn: lot_id
+
+		annotation SummarizationSetBy = User
+
+	column nb_cas
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6199d5ef-ff16-5899-b42c-a2496b79771c
+		summarizeBy: none
+		sourceColumn: nb_cas
+
+		annotation SummarizationSetBy = User
+
+	column superficie_ha
+		dataType: double
+		isHidden
+		lineageTag: b8490da8-0494-5d01-b35d-586fd35bb80f
+		summarizeBy: none
+		sourceColumn: superficie_ha
+
+		annotation SummarizationSetBy = User
+
+	column nb_resolus
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 40ca8b69-13be-5cd1-89d4-1b3daecd72fe
+		summarizeBy: none
+		sourceColumn: nb_resolus
+
+		annotation SummarizationSetBy = User
+
+	column nb_ok
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f0c7145d-bca4-5573-8b2f-2dd681ac7e9b
+		summarizeBy: none
+		sourceColumn: nb_ok
+
+		annotation SummarizationSetBy = User
+
+	column sup_ok
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 77502e34-4d35-5e07-b9da-583a448f13d5
+		summarizeBy: none
+		sourceColumn: sup_ok
+
+		annotation SummarizationSetBy = User
+
+	partition fact_revendication = m
+		mode: import
+		source =
+				let
+				    Classeur = Excel.Workbook(File.Contents(Dossier & "modele_ciff.xlsx"), null, true),
+				    Donnees = Classeur{[Item="fact_revendication",Kind="Table"]}[Data],
+				    Types = Table.TransformColumnTypes(Donnees, {{"annee_id", Int64.Type}, {"region_id", Int64.Type}, {"sexe_id", Int64.Type}, {"nature_id", Int64.Type}, {"recours_id", Int64.Type}, {"lot_id", type text}, {"nb_cas", Int64.Type}, {"superficie_ha", type number}, {"nb_resolus", Int64.Type}, {"nb_ok", Int64.Type}, {"sup_ok", Int64.Type}}, "en-US")
+				in
+				    Types

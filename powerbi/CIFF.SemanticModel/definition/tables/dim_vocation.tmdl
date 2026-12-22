@@ -1,0 +1,30 @@
+table dim_vocation
+	lineageTag: b1ecc239-3aed-5d35-9614-635e9e29760e
+
+	column vocation_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e2cafe50-de97-5ff1-87ec-55e5f90dfee7
+		summarizeBy: none
+		sourceColumn: vocation_id
+
+		annotation SummarizationSetBy = User
+
+	column vocation
+		dataType: string
+		lineageTag: f6db8349-b617-5b72-a264-87fd80b43df7
+		summarizeBy: none
+		sourceColumn: vocation
+
+		annotation SummarizationSetBy = User
+
+	partition dim_vocation = m
+		mode: import
+		source =
+				let
+				    Classeur = Excel.Workbook(File.Contents(Dossier & "modele_ciff.xlsx"), null, true),
+				    Donnees = Classeur{[Item="dim_vocation",Kind="Table"]}[Data],
+				    Types = Table.TransformColumnTypes(Donnees, {{"vocation_id", Int64.Type}, {"vocation", type text}}, "en-US")
+				in
+				    Types

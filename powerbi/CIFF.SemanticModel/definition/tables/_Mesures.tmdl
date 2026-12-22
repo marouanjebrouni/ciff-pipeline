@@ -1,0 +1,157 @@
+table _Mesures
+	lineageTag: c52e537a-20d1-5844-a586-11759b474dd7
+
+	measure 'Propriétés' = CALCULATE ( SUM ( fact_propriete[nb_proprietes] ), fact_propriete[nb_ok] = 1 )
+		formatString: #,0
+		displayFolder: 1. A1 accès par propriété
+		lineageTag: 136ca89c-8740-5f06-a7f7-48d77c33ce6c
+
+	measure 'Propriétés femmes' = CALCULATE ( [Propriétés], dim_sexe[sexe] = "Femme" )
+		formatString: #,0
+		displayFolder: 1. A1 accès par propriété
+		lineageTag: 169330cf-fe86-5a8e-86e5-22cfaca23337
+
+	measure 'A1.a Nombre' = DIVIDE ( [Propriétés femmes], [Propriétés] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1. A1 accès par propriété
+		lineageTag: 40eec659-8f25-5a47-92f7-320182d1d360
+
+	measure 'Superficie' = CALCULATE ( SUM ( fact_propriete[superficie_ha] ), fact_propriete[sup_ok] = 1 )
+		formatString: #,0
+		displayFolder: 1. A1 accès par propriété
+		lineageTag: 78e02fbb-8087-5049-86d3-16277a06f315
+
+	measure 'A1.b Superficie' = DIVIDE ( CALCULATE ( [Superficie], dim_sexe[sexe] = "Femme" ), [Superficie] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1. A1 accès par propriété
+		lineageTag: 190f9d81-9bbf-584a-a872-ab5e025ab8f6
+
+	measure 'Valeur' = CALCULATE ( SUM ( fact_propriete[valeur_mad] ), fact_propriete[val_ok] = 1 )
+		formatString: #,0
+		displayFolder: 1. A1 accès par propriété
+		lineageTag: 955f9523-0b21-5945-88c0-51c16048ebe6
+
+	measure 'A1.c Valeur' = DIVIDE ( CALCULATE ( [Valeur], dim_sexe[sexe] = "Femme" ), [Valeur] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1. A1 accès par propriété
+		lineageTag: 96fcd823-479a-59a2-a7a9-5f990874d312
+
+	measure 'A1.a en 2019' = CALCULATE ( [A1.a Nombre], dim_annee[annee] = 2019 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2. l'évolution
+		lineageTag: dc51f70a-f191-5c40-aac9-c8f8db895fe3
+
+	measure 'A1.a évolution' = ( [A1.a Nombre] - [A1.a en 2019] ) * 100
+		formatString: +0.0" pt";-0.0" pt";0.0" pt"
+		displayFolder: 2. l'évolution
+		lineageTag: dc8ab6a0-4ae5-59dd-8291-89b3223831f5
+
+	measure 'Exploitations' = CALCULATE ( SUM ( fact_exploitation[nb_exploitations] ), fact_exploitation[nb_ok] = 1 )
+		formatString: #,0
+		displayFolder: 3. A2 accès par exploitation
+		lineageTag: d9e28e09-835d-5f71-8c3d-2ce11465c30e
+
+	measure 'A2.a Nombre' = DIVIDE ( CALCULATE ( [Exploitations], dim_sexe[sexe] = "Femme" ), [Exploitations] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3. A2 accès par exploitation
+		lineageTag: 5b893021-4f0a-59d7-93a4-2e1d6f4691c6
+
+	measure 'Superficie exploitée' = CALCULATE ( SUM ( fact_exploitation[superficie_ha] ), fact_exploitation[sup_ok] = 1 )
+		formatString: #,0
+		displayFolder: 3. A2 accès par exploitation
+		lineageTag: a05e2667-7a9b-5bec-9ff3-75e98d05940f
+
+	measure 'A2.b Superficie' = DIVIDE ( CALCULATE ( [Superficie exploitée], dim_sexe[sexe] = "Femme" ), [Superficie exploitée] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3. A2 accès par exploitation
+		lineageTag: 376ca30e-2c1f-5b28-aebe-b441ca39adeb
+
+	measure 'Exploitées directement' = CALCULATE ( SUM ( fact_propriete[nb_expl_directe] ), fact_propriete[nb_ok] = 1, dim_sexe[sexe] = "Femme" )
+		formatString: #,0
+		displayFolder: 4. A3 exercice des droits
+		lineageTag: 4224d345-c333-5480-9f32-603492457e0e
+
+	measure 'A3.a Directe' = DIVIDE ( [Exploitées directement], [Propriétés femmes] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4. A3 exercice des droits
+		lineageTag: 9af48e9b-882a-5222-9cf6-7e15b3543007
+
+	measure 'Hypothéquées' = CALCULATE ( SUM ( fact_propriete[nb_hypotheque] ), fact_propriete[nb_ok] = 1, dim_sexe[sexe] = "Femme" )
+		formatString: #,0
+		displayFolder: 4. A3 exercice des droits
+		lineageTag: b39f91ed-8d61-54a1-ba75-c546c4770b02
+
+	measure 'A3.a.quater Hypothèque' = DIVIDE ( [Hypothéquées], [Propriétés femmes] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4. A3 exercice des droits
+		lineageTag: c5192ab4-d321-5d94-86ec-a3481b6f31db
+
+	measure 'Cas' = CALCULATE ( SUM ( fact_revendication[nb_cas] ), fact_revendication[nb_ok] = 1 )
+		formatString: #,0
+		displayFolder: 5. A4 revendication des droits
+		lineageTag: bbfaae87-0f97-5f8c-9453-db93d5a1766d
+
+	measure 'Cas femmes' = CALCULATE ( [Cas], dim_sexe[sexe] = "Femme" )
+		formatString: #,0
+		displayFolder: 5. A4 revendication des droits
+		lineageTag: 481eef70-02fd-5ced-bd68-a5adaf299a6b
+
+	measure 'A4.a Cas' = DIVIDE ( [Cas femmes], [Cas] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5. A4 revendication des droits
+		lineageTag: d71b1b32-8c8e-52bc-946e-5d7cf2c59da4
+
+	measure 'Superficie revendiquée' = CALCULATE ( SUM ( fact_revendication[superficie_ha] ), fact_revendication[sup_ok] = 1 )
+		formatString: #,0
+		displayFolder: 5. A4 revendication des droits
+		lineageTag: 95992a5f-8346-554f-a7f3-29c2a1c91d2c
+
+	measure 'A4.b Superficie' = DIVIDE ( CALCULATE ( [Superficie revendiquée], dim_sexe[sexe] = "Femme" ), [Superficie revendiquée] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5. A4 revendication des droits
+		lineageTag: e2e992b8-dff4-5024-b10d-25d7e4e42e2e
+
+	measure 'Résolus femmes' = CALCULATE ( SUM ( fact_revendication[nb_resolus] ), fact_revendication[nb_ok] = 1, dim_sexe[sexe] = "Femme" )
+		formatString: #,0
+		displayFolder: 5. A4 revendication des droits
+		lineageTag: 2c6ecbd1-fbbd-56b7-a1b4-3db8b8c23749
+
+	measure 'A4.c Résolution' = DIVIDE ( [Résolus femmes], [Cas femmes] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5. A4 revendication des droits
+		lineageTag: e05c9624-388b-5562-a0e4-769c512f297b
+
+	measure 'Membres' = CALCULATE ( SUM ( fact_gouvernance[nb_membres] ), fact_gouvernance[nb_ok] = 1 )
+		formatString: #,0
+		displayFolder: 6. G1.1 présence dans les instances
+		lineageTag: c907a194-1d96-5a61-aaad-9a5946c07008
+
+	measure 'G1.1 Présence' = DIVIDE ( CALCULATE ( [Membres], dim_sexe[sexe] = "Femme" ), [Membres] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 6. G1.1 présence dans les instances
+		lineageTag: b3b55212-9045-53ea-a277-1ebc69940a27
+
+	measure 'Note qualité' = AVERAGE ( dim_lot[score_qualite] )
+		formatString: 0.0
+		displayFolder: 7. la qualité des fichiers
+		lineageTag: f323a216-9495-5715-aa51-8120c4f10ca7
+
+	measure 'Lignes en anomalie' = SUM ( dim_lot[lignes_en_anomalie] )
+		formatString: #,0
+		displayFolder: 7. la qualité des fichiers
+		lineageTag: 96a7ecfc-c0e4-55fc-8cac-6bf35ee01c87
+
+	column Vide
+		dataType: string
+		isHidden
+		lineageTag: 6ec846dd-034d-58a5-a067-2ba53433021d
+		summarizeBy: none
+		sourceColumn: Vide
+
+	partition _Mesures = m
+		mode: import
+		source =
+				let
+				    Table = #table(type table [Vide = text], {})
+				in
+				    Table

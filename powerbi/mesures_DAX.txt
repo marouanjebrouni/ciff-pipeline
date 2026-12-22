@@ -1,0 +1,66 @@
+MESURES DAX DU PROJET CIFF
+À créer une par une dans la table _Mesures : clic droit sur _Mesures > Nouvelle mesure.
+Format « Pourcentage », 1 décimale, pour les mesures qui commencent par A ou G (sauf A1.a évolution).
+
+=== Groupe 1 : A1, accès par propriété ===
+Propriétés = CALCULATE ( SUM ( fact_propriete[nb_proprietes] ), fact_propriete[nb_ok] = 1 )
+
+Propriétés femmes = CALCULATE ( [Propriétés], dim_sexe[sexe] = "Femme" )
+
+A1.a Nombre = DIVIDE ( [Propriétés femmes], [Propriétés] )
+
+Superficie = CALCULATE ( SUM ( fact_propriete[superficie_ha] ), fact_propriete[sup_ok] = 1 )
+
+A1.b Superficie = DIVIDE ( CALCULATE ( [Superficie], dim_sexe[sexe] = "Femme" ), [Superficie] )
+
+Valeur = CALCULATE ( SUM ( fact_propriete[valeur_mad] ), fact_propriete[val_ok] = 1 )
+
+A1.c Valeur = DIVIDE ( CALCULATE ( [Valeur], dim_sexe[sexe] = "Femme" ), [Valeur] )
+
+=== Groupe 2 : l'évolution ===
+A1.a en 2019 = CALCULATE ( [A1.a Nombre], dim_annee[annee] = 2019 )
+
+A1.a évolution = ( [A1.a Nombre] - [A1.a en 2019] ) * 100
+
+=== Groupe 3 : A2, accès par exploitation ===
+Exploitations = CALCULATE ( SUM ( fact_exploitation[nb_exploitations] ), fact_exploitation[nb_ok] = 1 )
+
+A2.a Nombre = DIVIDE ( CALCULATE ( [Exploitations], dim_sexe[sexe] = "Femme" ), [Exploitations] )
+
+Superficie exploitée = CALCULATE ( SUM ( fact_exploitation[superficie_ha] ), fact_exploitation[sup_ok] = 1 )
+
+A2.b Superficie = DIVIDE ( CALCULATE ( [Superficie exploitée], dim_sexe[sexe] = "Femme" ), [Superficie exploitée] )
+
+=== Groupe 4 : A3, exercice des droits ===
+Exploitées directement = CALCULATE ( SUM ( fact_propriete[nb_expl_directe] ), fact_propriete[nb_ok] = 1, dim_sexe[sexe] = "Femme" )
+
+A3.a Directe = DIVIDE ( [Exploitées directement], [Propriétés femmes] )
+
+Hypothéquées = CALCULATE ( SUM ( fact_propriete[nb_hypotheque] ), fact_propriete[nb_ok] = 1, dim_sexe[sexe] = "Femme" )
+
+A3.a.quater Hypothèque = DIVIDE ( [Hypothéquées], [Propriétés femmes] )
+
+=== Groupe 5 : A4, revendication des droits ===
+Cas = CALCULATE ( SUM ( fact_revendication[nb_cas] ), fact_revendication[nb_ok] = 1 )
+
+Cas femmes = CALCULATE ( [Cas], dim_sexe[sexe] = "Femme" )
+
+A4.a Cas = DIVIDE ( [Cas femmes], [Cas] )
+
+Superficie revendiquée = CALCULATE ( SUM ( fact_revendication[superficie_ha] ), fact_revendication[sup_ok] = 1 )
+
+A4.b Superficie = DIVIDE ( CALCULATE ( [Superficie revendiquée], dim_sexe[sexe] = "Femme" ), [Superficie revendiquée] )
+
+Résolus femmes = CALCULATE ( SUM ( fact_revendication[nb_resolus] ), fact_revendication[nb_ok] = 1, dim_sexe[sexe] = "Femme" )
+
+A4.c Résolution = DIVIDE ( [Résolus femmes], [Cas femmes] )
+
+=== Groupe 6 : G1.1, présence dans les instances ===
+Membres = CALCULATE ( SUM ( fact_gouvernance[nb_membres] ), fact_gouvernance[nb_ok] = 1 )
+
+G1.1 Présence = DIVIDE ( CALCULATE ( [Membres], dim_sexe[sexe] = "Femme" ), [Membres] )
+
+=== Groupe 7 : la qualité des fichiers ===
+Note qualité = AVERAGE ( dim_lot[score_qualite] )
+
+Lignes en anomalie = SUM ( dim_lot[lignes_en_anomalie] )

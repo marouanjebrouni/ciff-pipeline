@@ -1,0 +1,30 @@
+table dim_milieu
+	lineageTag: 7395e604-c837-5ef5-96cb-771640a44084
+
+	column milieu_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a70ee3ca-945c-5ef8-8e71-7d905c15c88a
+		summarizeBy: none
+		sourceColumn: milieu_id
+
+		annotation SummarizationSetBy = User
+
+	column milieu
+		dataType: string
+		lineageTag: a86a78c2-0264-5573-abbe-031c667f0f58
+		summarizeBy: none
+		sourceColumn: milieu
+
+		annotation SummarizationSetBy = User
+
+	partition dim_milieu = m
+		mode: import
+		source =
+				let
+				    Classeur = Excel.Workbook(File.Contents(Dossier & "modele_ciff.xlsx"), null, true),
+				    Donnees = Classeur{[Item="dim_milieu",Kind="Table"]}[Data],
+				    Types = Table.TransformColumnTypes(Donnees, {{"milieu_id", Int64.Type}, {"milieu", type text}}, "en-US")
+				in
+				    Types

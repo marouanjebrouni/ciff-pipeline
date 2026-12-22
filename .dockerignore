@@ -1,0 +1,12 @@
+.venv
+.git
+.env
+**/__pycache__
+.pytest_cache
+data/2_bronze
+data/3_silver
+data/4_gold
+resultats
+site
+*.pbix
+*.pdf

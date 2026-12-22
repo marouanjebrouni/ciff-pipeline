@@ -1,0 +1,30 @@
+table dim_tranche
+	lineageTag: 75fff8fa-0dd9-524f-9c7d-77a3f0f71324
+
+	column tranche_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ace53cdd-d053-50b7-bd33-8d6c10e3ec79
+		summarizeBy: none
+		sourceColumn: tranche_id
+
+		annotation SummarizationSetBy = User
+
+	column tranche
+		dataType: string
+		lineageTag: 6342d3f4-7fc3-51ea-85ca-84347c4395ae
+		summarizeBy: none
+		sourceColumn: tranche
+
+		annotation SummarizationSetBy = User
+
+	partition dim_tranche = m
+		mode: import
+		source =
+				let
+				    Classeur = Excel.Workbook(File.Contents(Dossier & "modele_ciff.xlsx"), null, true),
+				    Donnees = Classeur{[Item="dim_tranche",Kind="Table"]}[Data],
+				    Types = Table.TransformColumnTypes(Donnees, {{"tranche_id", Int64.Type}, {"tranche", type text}}, "en-US")
+				in
+				    Types

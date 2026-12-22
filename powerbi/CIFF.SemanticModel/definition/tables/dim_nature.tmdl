@@ -1,0 +1,30 @@
+table dim_nature
+	lineageTag: 3340e3ba-dd73-585f-a4a1-180df70b1371
+
+	column nature_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a2d2c23d-6f52-5f05-a98a-313efe2bb626
+		summarizeBy: none
+		sourceColumn: nature_id
+
+		annotation SummarizationSetBy = User
+
+	column nature
+		dataType: string
+		lineageTag: 6ab652b5-a2fa-5fc1-8dc8-1c44a2ea5b1e
+		summarizeBy: none
+		sourceColumn: nature
+
+		annotation SummarizationSetBy = User
+
+	partition dim_nature = m
+		mode: import
+		source =
+				let
+				    Classeur = Excel.Workbook(File.Contents(Dossier & "modele_ciff.xlsx"), null, true),
+				    Donnees = Classeur{[Item="dim_nature",Kind="Table"]}[Data],
+				    Types = Table.TransformColumnTypes(Donnees, {{"nature_id", Int64.Type}, {"nature", type text}}, "en-US")
+				in
+				    Types

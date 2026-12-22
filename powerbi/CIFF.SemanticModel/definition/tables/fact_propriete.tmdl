@@ -1,0 +1,169 @@
+table fact_propriete
+	lineageTag: 439fd489-433c-55c9-8f8d-b3b3c01ef6d6
+
+	column annee_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9687bd27-1ec7-5a39-a48d-e6170d6c5dab
+		summarizeBy: none
+		sourceColumn: annee_id
+
+		annotation SummarizationSetBy = User
+
+	column province_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6de4e9bd-3120-59c2-9687-81e8c26b77af
+		summarizeBy: none
+		sourceColumn: province_id
+
+		annotation SummarizationSetBy = User
+
+	column sexe_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 93bd2d69-dba1-59ca-8f48-451989421b5b
+		summarizeBy: none
+		sourceColumn: sexe_id
+
+		annotation SummarizationSetBy = User
+
+	column vocation_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fc5d7dca-7a7b-53f6-8969-b3d42e6759bb
+		summarizeBy: none
+		sourceColumn: vocation_id
+
+		annotation SummarizationSetBy = User
+
+	column statut_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b83480e2-0339-586f-8943-6d2391eba794
+		summarizeBy: none
+		sourceColumn: statut_id
+
+		annotation SummarizationSetBy = User
+
+	column milieu_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 19712806-0bde-5a6f-8e45-db39dbc2620f
+		summarizeBy: none
+		sourceColumn: milieu_id
+
+		annotation SummarizationSetBy = User
+
+	column regime_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 866d06f4-1838-59d5-926c-60b3a18ffab9
+		summarizeBy: none
+		sourceColumn: regime_id
+
+		annotation SummarizationSetBy = User
+
+	column lot_id
+		dataType: string
+		isHidden
+		lineageTag: f0366827-1aab-5e61-8e69-bfb277a20245
+		summarizeBy: none
+		sourceColumn: lot_id
+
+		annotation SummarizationSetBy = User
+
+	column nb_proprietes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3889be72-d64f-5aa2-9805-cf9166324a78
+		summarizeBy: none
+		sourceColumn: nb_proprietes
+
+		annotation SummarizationSetBy = User
+
+	column superficie_ha
+		dataType: double
+		isHidden
+		lineageTag: 88a439e1-8f8c-5b8c-ba99-99ab3d1cbda2
+		summarizeBy: none
+		sourceColumn: superficie_ha
+
+		annotation SummarizationSetBy = User
+
+	column valeur_mad
+		dataType: double
+		isHidden
+		lineageTag: 9dde2d0c-d0d4-597a-bfbf-326f3caf53d2
+		summarizeBy: none
+		sourceColumn: valeur_mad
+
+		annotation SummarizationSetBy = User
+
+	column nb_expl_directe
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4c44f8b7-f40f-5473-abb5-0a6674dd9ee6
+		summarizeBy: none
+		sourceColumn: nb_expl_directe
+
+		annotation SummarizationSetBy = User
+
+	column nb_hypotheque
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fff946bd-70aa-52b1-998a-268fa63b8979
+		summarizeBy: none
+		sourceColumn: nb_hypotheque
+
+		annotation SummarizationSetBy = User
+
+	column nb_ok
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bc9a2198-c01d-5952-9327-d7e2902b69f9
+		summarizeBy: none
+		sourceColumn: nb_ok
+
+		annotation SummarizationSetBy = User
+
+	column sup_ok
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0b4d8f29-9657-51eb-8fc4-82aad0a31ca0
+		summarizeBy: none
+		sourceColumn: sup_ok
+
+		annotation SummarizationSetBy = User
+
+	column val_ok
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 51b01097-7e06-5f21-8e3c-4771472984d0
+		summarizeBy: none
+		sourceColumn: val_ok
+
+		annotation SummarizationSetBy = User
+
+	partition fact_propriete = m
+		mode: import
+		source =
+				let
+				    Classeur = Excel.Workbook(File.Contents(Dossier & "modele_ciff.xlsx"), null, true),
+				    Donnees = Classeur{[Item="fact_propriete",Kind="Table"]}[Data],
+				    Types = Table.TransformColumnTypes(Donnees, {{"annee_id", Int64.Type}, {"province_id", Int64.Type}, {"sexe_id", Int64.Type}, {"vocation_id", Int64.Type}, {"statut_id", Int64.Type}, {"milieu_id", Int64.Type}, {"regime_id", Int64.Type}, {"lot_id", type text}, {"nb_proprietes", Int64.Type}, {"superficie_ha", type number}, {"valeur_mad", type number}, {"nb_expl_directe", Int64.Type}, {"nb_hypotheque", Int64.Type}, {"nb_ok", Int64.Type}, {"sup_ok", Int64.Type}, {"val_ok", Int64.Type}}, "en-US")
+				in
+				    Types

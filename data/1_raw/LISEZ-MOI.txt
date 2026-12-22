@@ -1,0 +1,4 @@
+DONNÉES SIMULÉES
+Tous les fichiers de ce dossier ont été fabriqués par un programme pour un projet d'apprentissage.
+Ils imitent le format des livraisons des parties prenantes du CIFF, mais aucun chiffre ne vient
+de l'ANCFCC, de la DGI, de la DSS, du ministère de la Justice ou du ministère de l'Intérieur.
